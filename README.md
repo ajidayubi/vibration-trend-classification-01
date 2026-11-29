@@ -1,0 +1,9 @@
+# Vibration Trend Classification and Onset Estimation
+
+[![make.fun · u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08](https://make.fun/badge/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08.svg)](https://make.fun/bounty/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08?utm_source=github&utm_medium=readme&utm_campaign=u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08)
+[![rank](https://make.fun/badge/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08/ajidayubi/vibration-trend-classification-01/rank.svg)](https://make.fun/bounty/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08)
+[![reward](https://make.fun/badge/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08/ajidayubi/vibration-trend-classification-01/reward.svg)](https://make.fun/bounty/u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08?utm_source=github&utm_medium=readme&utm_campaign=u-quick-pika-95-7579-vibration-trend-classification-8b5c2a08)
+
+This entry classifies an irregularly sampled vibration series as a sustained rise, a step to a stable plateau, a spike with recovery, no change, or insufficient data, and estimates the onset time of any change. It works in log10 amplitude: it first removes low inactive floor readings and isolated sensor glitches, then searches for the split with the largest early-post elevation, distinguishes the three change shapes from the post-onset thirds, and walks forward to the first persistent departure to place the onset.
+
+Run it with `python3 main.py`. It reads each `*.in` JSON line in `MAKEFUN_INPUT_DIR` (default `/input`) and writes the matching `*.out` JSON line (`{"label": ..., "onset_time": ...}`) into `MAKEFUN_OUTPUT_DIR` (default `/output`). Python 3.13 standard library only, deterministic, no network.
